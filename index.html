@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Feronika 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9ecf, #ffc1e3);
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.slide {
+  display: none;
+  padding: 25px;
+  max-width: 90%;
+}
+
+.active {
+  display: block;
+  animation: fade 1s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+  color: white;
+  font-size: 26px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+img {
+  width: 220px;
+  border-radius: 20px;
+  margin: 20px 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4fa3;
+  font-weight: bold;
+  margin: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  background: #ffe4f3;
+}
+
+/* Love Animation */
+.heart {
+  position: fixed;
+  color: pink;
+  font-size: 20px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% {transform: translateY(-10vh);}
+  100% {transform: translateY(110vh);}
+}
+</style>
+</head>
+<body>
+
+<!-- Musik (ganti jadi musik.mp3 lagu Komang) -->
+<audio id="music" loop>
+  <source src="musik.mp3" type="audio/mp3">
+</audio>
+
+<!-- Slide 1 -->
+<div class="slide active">
+  <h1>Hai Feronika Nur Hanna Daulay 💖</h1>
+  <button onclick="start()">Buka Pesan 🎁</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h1>Selamat Ulang Tahun Sayang 🎂</h1>
+  <button onclick="prevSlide()">Back</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 3 (Foto) -->
+<div class="slide">
+  <img src="foto1.jpg">
+  <h1>Hari ini hari spesial banget...</h1>
+  <button onclick="prevSlide()">Back</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <h1>Karena hari ini adalah hari lahir orang tercantik di hidup aku 💗</h1>
+  <button onclick="prevSlide()">Back</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 5 (Foto) -->
+<div class="slide">
+  <img src="foto2.jpg">
+  <h1>Terima kasih sudah hadir di hidup aku</h1>
+  <button onclick="prevSlide()">Back</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+  <h1>Aku minta maaf kalau belum bisa selalu hadir di sisi kamu</h1>
+  <button onclick="prevSlide()">Back</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide">
+  <h1>Aku sangat sayang kamu, Feronika 💕</h1>
+  <button onclick="prevSlide()">Back</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 8 (Foto) -->
+<div class="slide">
+  <img src="foto3.jpg">
+  <h1>Semoga panjang umur, sehat selalu, dan bahagia terus ya sayang 🎉</h1>
+  <button onclick="prevSlide()">Back</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide Terakhir -->
+<div class="slide">
+  <h1>
+    Maaf ya aku belum bisa hadir di sisi kamu,<br><br>
+    tapi aku sangat sayang kamu 💖<br><br>
+    kata raim laode<br>
+    Dunia seakan berhenti sejenak melihat keindahan komang,<br>
+    kamu tidak,karena tidak ada lagi perumpamaan untuk kamu<br>
+    karena kamu sangat cantik 💗<br><br>
+    - Dari orang yang selalu sayang kamu
+  </h1>
+  <button onclick="prevSlide()">Back</button>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const music = document.getElementById("music");
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active");
+    if (i === index) slide.classList.add("active");
+  });
+}
+
+function nextSlide() {
+  if (currentSlide < slides.length - 1) {
+    currentSlide++;
+    showSlide(currentSlide);
+  }
+}
+
+function prevSlide() {
+  if (currentSlide > 0) {
+    currentSlide--;
+    showSlide(currentSlide);
+  }
+}
+
+function start() {
+  music.play();
+  nextSlide();
+}
+
+/* Love jatuh */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
